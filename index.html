@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SARI-SARI MO — How much is the corner store quietly costing you per month?</title>
+<meta name="description" content="A 2-minute calculator that adds up the small daily sari-sari runs — single-sachets, pa-load, ice candy, single sticks, snacks — to show the real monthly leak nobody tracks." />
+<meta property="og:title" content="SARI-SARI MO — How much is the corner store quietly costing you per month?" />
+<meta property="og:description" content="A 2-minute calculator for the cash-out-of-pocket micro-transactions at the corner store nobody tracks. Plus a ready-to-paste AI prompt for a 30-day audit + replacement plan." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://elonph2025.github.io/sari-sari-mo/" />
+<style>
+  :root{
+    --cream:#FAF9F7;
+    --ink:#1F1B16;
+    --ink-soft:#3A332B;
+    --muted:#7A7065;
+    --line:#E8E2D8;
+    --accent:#C96442;
+    --accent-soft:#F4E5DD;
+    --warn:#A03C1E;
+    --good:#3F6B4A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);font-family:"Söhne","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+  .wrap{max-width:680px;margin:0 auto;padding:56px 28px 96px}
+  .day-tag{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:20px}
+  h1{font-family:"Tiempos","Iowan Old Style","Georgia",serif;font-weight:500;font-size:38px;line-height:1.15;letter-spacing:-0.01em;margin:0 0 14px;color:var(--ink)}
+  .lede{font-size:17px;color:var(--ink-soft);margin:0 0 36px;max-width:600px}
+  h2{font-family:"Tiempos","Iowan Old Style","Georgia",serif;font-weight:500;font-size:22px;letter-spacing:-0.005em;margin:48px 0 14px;color:var(--ink)}
+  .section-note{font-size:13.5px;color:var(--muted);margin:-6px 0 18px}
+  .row{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:none}
+  .label{flex:1;font-size:14.5px;color:var(--ink)}
+  .label small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px;line-height:1.4}
+  input[type="number"]{width:96px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-size:14px;color:var(--ink);text-align:right;-moz-appearance:textfield}
+  input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type="number"]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .unit{font-size:12px;color:var(--muted);min-width:42px;text-align:left}
+  .income-block{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:32px 0 8px}
+  .income-block .row{padding:8px 0}
+  .total-card{background:var(--ink);color:var(--cream);border-radius:12px;padding:28px 26px;margin:36px 0 24px}
+  .total-card .total-label{font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#C9BFB1;margin-bottom:8px}
+  .total-card .total-amt{font-family:"Tiempos","Iowan Old Style","Georgia",serif;font-size:42px;font-weight:500;letter-spacing:-0.01em;line-height:1.1}
+  .total-card .total-meta{font-size:13.5px;color:#C9BFB1;margin-top:10px;line-height:1.5}
+  .breakdown{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:18px}
+  .bk-row{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;font-size:14px}
+  .bk-row .bk-name{color:var(--ink-soft)}
+  .bk-row .bk-amt{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500}
+  .verdict{padding:16px 18px;border-radius:8px;margin:10px 0;font-size:14px;line-height:1.5}
+  .verdict strong{display:block;margin-bottom:4px;font-size:13px;letter-spacing:0.04em;text-transform:uppercase}
+  .v-warn{background:#FBEFE8;color:var(--warn);border-left:3px solid var(--warn)}
+  .v-good{background:#EAF1EC;color:var(--good);border-left:3px solid var(--good)}
+  .v-info{background:var(--accent-soft);color:#7A3A22;border-left:3px solid var(--accent)}
+  .prompt-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-top:20px;position:relative}
+  .prompt-box pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:"SF Mono","Menlo","Consolas",monospace;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  .copy-btn{position:absolute;top:14px;right:14px;background:var(--ink);color:var(--cream);border:none;border-radius:6px;padding:7px 14px;font:inherit;font-size:12px;cursor:pointer;letter-spacing:0.04em}
+  .copy-btn:hover{background:var(--accent)}
+  .footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+  .footer a{color:var(--accent);text-decoration:none}
+  .footer a:hover{text-decoration:underline}
+  @media (max-width:520px){
+    .wrap{padding:36px 18px 72px}
+    h1{font-size:30px}
+    .total-card .total-amt{font-size:34px}
+    input[type="number"]{width:84px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="day-tag">Day 24 · Filipino Household AI Tools</div>
+  <h1>SARI-SARI MO</h1>
+  <p class="lede">The corner store doesn't show up on any budget app. ₱20 here, ₱50 there, single-sachet shampoo, pa-load, ice candy for the kids, single-stick yosi. None of it feels like spending. All of it adds up. This is the leak nobody tracks.</p>
+
+  <h2>Daily runs</h2>
+  <p class="section-note">Multiplied by 30 days. Use a typical day.</p>
+  <div class="row"><div class="label">Snacks &amp; chichirya<small>chips, biscuits, candies, junk food run</small></div><input type="number" id="snacks" placeholder="0" min="0" /><span class="unit">₱/day</span></div>
+  <div class="row"><div class="label">Pandesal / morning bread<small>tinapay, donut, kakanin</small></div><input type="number" id="bread" placeholder="0" min="0" /><span class="unit">₱/day</span></div>
+  <div class="row"><div class="label">Soft drinks &amp; juice<small>Coke sakto, C2, juice for the kids</small></div><input type="number" id="softdrinks" placeholder="0" min="0" /><span class="unit">₱/day</span></div>
+  <div class="row"><div class="label">Ice candy / scramble / sorbetes<small>kids' panghimagas in the afternoon</small></div><input type="number" id="icecandy" placeholder="0" min="0" /><span class="unit">₱/day</span></div>
+
+  <h2>Single-sachet items</h2>
+  <p class="section-note">Per piece × times bought per week × 4. The "tingi" tax — sachets cost more per gram than the full bottle.</p>
+  <div class="row"><div class="label">Shampoo / conditioner sachets<small>typical ₱8–12 each</small></div><input type="number" id="sachet_shampoo" placeholder="0" min="0" /><span class="unit">₱/wk</span></div>
+  <div class="row"><div class="label">Coffee / 3-in-1 sachets<small>Nescafe, Kopiko, Great Taste</small></div><input type="number" id="sachet_coffee" placeholder="0" min="0" /><span class="unit">₱/wk</span></div>
+  <div class="row"><div class="label">Other sachets<small>seasoning, ketchup, mayo, soy sauce, oil</small></div><input type="number" id="sachet_other" placeholder="0" min="0" /><span class="unit">₱/wk</span></div>
+
+  <h2>Pa-load &amp; single sticks</h2>
+  <p class="section-note">The micro-transactions that don't feel like spending.</p>
+  <div class="row"><div class="label">Pa-load through sari-sari<small>sari-sari load is +₱1–3 markup vs GCash direct</small></div><input type="number" id="paload" placeholder="0" min="0" /><span class="unit">₱/wk</span></div>
+  <div class="row"><div class="label">Single-stick cigarettes (yosi)<small>per piece × per day. Skip if non-smoker.</small></div><input type="number" id="yosi" placeholder="0" min="0" /><span class="unit">₱/day</span></div>
+  <div class="row"><div class="label">Beer / gin / tagay runs<small>1 bottle here, 1 bottle there — not a full inuman</small></div><input type="number" id="alak" placeholder="0" min="0" /><span class="unit">₱/wk</span></div>
+
+  <h2>"Pabili nga ng…"</h2>
+  <p class="section-note">The grocery items you buy at sari-sari at a 30–60% markup because you forgot or didn't want to walk far.</p>
+  <div class="row"><div class="label">Emergency grocery runs<small>egg, bigas-tingi, asin, sugar, condensed milk, mantika</small></div><input type="number" id="emergency" placeholder="0" min="0" /><span class="unit">₱/wk</span></div>
+  <div class="row"><div class="label">Snacks for visitors<small>biskwit, softdrinks pang-merienda when someone drops by</small></div><input type="number" id="visitors" placeholder="0" min="0" /><span class="unit">₱/wk</span></div>
+  <div class="row"><div class="label">Random pabili from kids / yaya<small>"pa-pasok" load, snacks, ice cream, sticker</small></div><input type="number" id="pabili" placeholder="0" min="0" /><span class="unit">₱/wk</span></div>
+
+  <h2>Household context</h2>
+  <div class="income-block">
+    <div class="row"><div class="label">People in the household</div><input type="number" id="people" placeholder="4" min="1" value="4" /><span class="unit">pax</span></div>
+    <div class="row"><div class="label">Take-home household income<small>net per month, after tax + SSS + PhilHealth</small></div><input type="number" id="income" placeholder="0" min="0" /><span class="unit">₱/mo</span></div>
+  </div>
+
+  <div class="total-card">
+    <div class="total-label">Sari-sari leak per month</div>
+    <div class="total-amt" id="total">₱0</div>
+    <div class="total-meta" id="totalMeta">Fill in the lines above to see your number.</div>
+  </div>
+
+  <div class="breakdown" id="breakdown" style="display:none">
+    <div class="bk-row"><span class="bk-name">Daily runs (snacks · bread · drinks · ice candy)</span><span class="bk-amt" id="bk_daily">₱0</span></div>
+    <div class="bk-row"><span class="bk-name">Single-sachet items</span><span class="bk-amt" id="bk_sachet">₱0</span></div>
+    <div class="bk-row"><span class="bk-name">Pa-load · yosi · alak</span><span class="bk-amt" id="bk_vice">₱0</span></div>
+    <div class="bk-row"><span class="bk-name">"Pabili nga ng…"</span><span class="bk-amt" id="bk_pabili">₱0</span></div>
+  </div>
+
+  <div id="verdicts"></div>
+
+  <h2>Your AI prompt</h2>
+  <p class="section-note">Copy this. Paste it into Claude, ChatGPT, Gemini — any AI. It already has your numbers baked in.</p>
+  <div class="prompt-box">
+    <button class="copy-btn" id="copyBtn" onclick="copyPrompt()">Copy</button>
+    <pre id="prompt">Fill in the calculator above first.</pre>
+  </div>
+
+  <div class="footer">
+    Day 24 of <strong>Filipino Household AI Tools</strong> — one new tool every day. Each one shows you a real number for a real Filipino household pain point, then hands you a ready-to-paste AI prompt for a personalized plan. Free. No signup. No tracking. Built by <a href="https://www.facebook.com/61578670272921">AI Agents PH</a>. Code lives at <a href="https://github.com/elonph2025/sari-sari-mo">github.com/elonph2025/sari-sari-mo</a>.
+  </div>
+</div>
+
+<script>
+  const ids = ["snacks","bread","softdrinks","icecandy","sachet_shampoo","sachet_coffee","sachet_other","paload","yosi","alak","emergency","visitors","pabili","people","income"];
+  const $ = id => document.getElementById(id);
+  const num = id => { const v = parseFloat($(id).value); return isNaN(v) ? 0 : v; };
+  const peso = n => "₱" + Math.round(n).toLocaleString("en-PH");
+
+  function calc(){
+    const daily = (num("snacks") + num("bread") + num("softdrinks") + num("icecandy")) * 30;
+    const sachet = (num("sachet_shampoo") + num("sachet_coffee") + num("sachet_other")) * 4;
+    const vice = num("paload") * 4 + num("yosi") * 30 + num("alak") * 4;
+    const pabili = (num("emergency") + num("visitors") + num("pabili")) * 4;
+    const total = daily + sachet + vice + pabili;
+    const people = Math.max(1, num("people") || 4);
+    const income = num("income");
+    const perDay = total / 30;
+    const perHeadDay = perDay / people;
+
+    $("total").textContent = peso(total);
+    if (total > 0){
+      let meta = peso(perDay) + " per day · " + peso(perHeadDay) + " per person per day";
+      if (income > 0) meta += " · " + ((total/income)*100).toFixed(1) + "% of take-home income";
+      $("totalMeta").textContent = meta;
+      $("breakdown").style.display = "block";
+      $("bk_daily").textContent = peso(daily);
+      $("bk_sachet").textContent = peso(sachet);
+      $("bk_vice").textContent = peso(vice);
+      $("bk_pabili").textContent = peso(pabili);
+    } else {
+      $("totalMeta").textContent = "Fill in the lines above to see your number.";
+      $("breakdown").style.display = "none";
+    }
+
+    // verdicts
+    const verdicts = [];
+    if (total > 0){
+      const sachetShare = sachet / total;
+      const viceShare = vice / total;
+      const pabiliShare = pabili / total;
+      const incomeShare = income > 0 ? total / income : 0;
+
+      if (incomeShare >= 0.10) {
+        verdicts.push({type:"warn", title:"Income share is high", body:"Sari-sari runs are " + (incomeShare*100).toFixed(1) + "% of your take-home. The rule of thumb: anything over 8% in unstructured cash spending is a leak. This is the easiest category to cut without changing your lifestyle."});
+      } else if (income > 0 && incomeShare > 0 && incomeShare < 0.04) {
+        verdicts.push({type:"good", title:"Income share looks OK", body:"At " + (incomeShare*100).toFixed(1) + "% of take-home, your sari-sari spending is in healthy range. Most households underestimate this — being honest with the numbers is half the win."});
+      }
+
+      if (sachetShare >= 0.20) {
+        verdicts.push({type:"warn", title:"You're paying the tingi tax", body:"Sachets are " + (sachetShare*100).toFixed(0) + "% of your sari-sari leak. Per gram, sachets cost 30–80% more than the full bottle. Switching to bulk on shampoo, coffee, and seasoning alone usually saves ₱400–₱900/mo."});
+      }
+
+      if (num("yosi") > 0) {
+        const yosiMo = num("yosi") * 30;
+        verdicts.push({type:"warn", title:"Single-stick yosi is the worst price", body:"At ₱" + num("yosi") + "/day, that's " + peso(yosiMo) + "/mo — and per-stick is ~30% more than a pack. If you can't quit, at least buy by the pack. (And yes, if you can quit: " + peso(yosiMo*12) + "/yr back.)"});
+      }
+
+      if (num("paload") > 0) {
+        verdicts.push({type:"info", title:"Sari-sari pa-load has a markup", body:"Loading through the corner store usually adds ₱1–3 vs loading direct via GCash, Maya, or the telco app. Small per transaction, but " + peso(num("paload")*4) + "/mo of that is pure markup if you switch."});
+      }
+
+      if (pabiliShare >= 0.30) {
+        verdicts.push({type:"warn", title:"Emergency grocery runs are eating you", body:"\"Pabili nga ng…\" runs are " + (pabiliShare*100).toFixed(0) + "% of your leak. Sari-sari prices are 30–60% above grocery for the same item. A weekly grocery list (egg, bigas, asin, sugar, oil, condensed milk) cuts most of this."});
+      }
+
+      if (total > 0 && total < 1500) {
+        verdicts.push({type:"good", title:"You're already lean here", body:"Under ₱1,500/mo on unstructured cash spending is excellent. Most Manila households land between ₱2,500 and ₱6,000."});
+      }
+
+      if (total >= 6000) {
+        verdicts.push({type:"warn", title:"This is a real number", body:"At " + peso(total) + "/mo, that's " + peso(total*12) + "/yr — close to one month of a typical Pag-IBIG MP2 contribution, or a kid's tuition for a full semester at a public university. Worth treating like a real budget line."});
+      }
+    }
+
+    const vBox = $("verdicts");
+    vBox.innerHTML = "";
+    verdicts.forEach(v => {
+      const d = document.createElement("div");
+      d.className = "verdict v-" + v.type;
+      d.innerHTML = "<strong>" + v.title + "</strong>" + v.body;
+      vBox.appendChild(d);
+    });
+
+    // prompt
+    if (total > 0) {
+      const lines = [
+        "I want to cut my Filipino household's sari-sari (corner store) spending by 30% over the next 60 days without making my family feel deprived.",
+        "",
+        "Here's what I'm spending per month at the sari-sari, broken down:",
+        "- Daily runs (snacks, bread, drinks, ice candy): " + peso(daily),
+        "- Single-sachet items (shampoo, coffee, seasoning): " + peso(sachet),
+        "- Pa-load + single-stick yosi + alak runs: " + peso(vice),
+        "- \"Pabili nga ng…\" emergency grocery runs: " + peso(pabili),
+        "- TOTAL: " + peso(total) + "/mo (~" + peso(perDay) + "/day, " + peso(perHeadDay) + "/person/day)",
+        income > 0 ? "- That's " + ((total/income)*100).toFixed(1) + "% of our ₱" + income.toLocaleString("en-PH") + " take-home income." : "",
+        "- Household of " + people + ".",
+        "",
+        "Give me a 60-day plan with:",
+        "1. The 3 single biggest line items I should cut first, with exact ₱ savings per month for each.",
+        "2. A weekly grocery list (egg, bigas-tingi, asin, sugar, mantika, condensed milk, soy sauce, etc.) that pre-empts the \"pabili nga ng…\" emergency runs — so I'm not paying the sari-sari markup.",
+        "3. Specific bulk-buy swaps for sachet items (which shampoo/conditioner/coffee bottle size has the best per-mL price at SM/Puregold/Shopee).",
+        "4. A non-deprivation rule for the kids (ice candy / chichirya budget per week as a fixed envelope, not a daily ask).",
+        "5. The ONE behavioral change that would do the most work — bigger than the others combined.",
+        "",
+        "Off-limits: don't tell me to ban snacks for the kids or quit smoking cold turkey. Real-world plan only."
+      ];
+      $("prompt").textContent = lines.filter(Boolean).join("\n");
+    } else {
+      $("prompt").textContent = "Fill in the calculator above first.";
+    }
+  }
+
+  ids.forEach(id => $(id).addEventListener("input", calc));
+
+  function copyPrompt(){
+    const text = $("prompt").textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const b = $("copyBtn");
+      const orig = b.textContent;
+      b.textContent = "Copied";
+      setTimeout(() => b.textContent = orig, 1400);
+    });
+  }
+
+  calc();
+</script>
+</body>
+</html>
